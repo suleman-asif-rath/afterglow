@@ -120,9 +120,10 @@
     if (high >= 20 && high <= 70) out.push(`High cloud at ${pct(high)}: a good canvas for color`);
     else if (high > 80) out.push(`High cloud is nearly solid (${pct(high)}), so light may stay flat`);
     else if (high < 12 && mid < 12 && low < 12) out.push("Nearly clear sky: clean light, not much drama");
+    else if (high < 20) out.push(high < 1 ? "No high cloud to catch the color" : `Little high cloud (${pct(high)}) to catch the color`);
 
-    if (low > 55) out.push(`Low cloud at ${pct(low)} could block the horizon`);
-    else if (mid >= 20 && mid <= 60) out.push(`Mid-level cloud at ${pct(mid)} adds texture`);
+    if (low > 40) out.push(`Low cloud at ${pct(low)} could block the horizon`);
+    if (mid >= 20 && mid <= 60) out.push(`Mid-level cloud at ${pct(mid)} adds texture`);
 
     if (m.rh != null) {
       if (m.rh > 75) out.push(`Humid air (${pct(m.rh)}) tends to wash out the palette`);
@@ -414,7 +415,7 @@
     if (state.stale) {
       const mins = Math.round((Date.now() - data.fetchedAt) / 60000);
       const age = mins >= 60 ? `${Math.round(mins / 60)} h` : `${mins} min`;
-      els.stale.textContent = `You're offline. Showing the forecast fetched ${age} ago.`;
+      els.stale.textContent = `Live forecast unreachable right now. Showing data fetched ${age} ago.`;
     }
 
     setPanel("ready");
