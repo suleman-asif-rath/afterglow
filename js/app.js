@@ -118,7 +118,7 @@
     const pct = (v) => `${Math.round(v)}%`;
 
     if (high >= 20 && high <= 70) out.push(`High cloud at ${pct(high)}: a good canvas for color`);
-    else if (high > 80) out.push(`High cloud is nearly solid (${pct(high)}), so light may stay flat`);
+    else if (high > 70) out.push(`High cloud is nearly solid (${pct(high)}), so light may stay flat`);
     else if (high < 12 && mid < 12 && low < 12) out.push("Nearly clear sky: clean light, not much drama");
     else if (high < 20) out.push(high < 1 ? "No high cloud to catch the color" : `Little high cloud (${pct(high)}) to catch the color`);
 
